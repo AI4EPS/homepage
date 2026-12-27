@@ -19,7 +19,7 @@ nav:
     - ADSeismic: '!include ./projects/ADSeismic.jl/mkdocs.yml'
     - ADLoc: '!include ./projects/ADLoc/mkdocs.yml'
     - ADTomo: '!include ./projects/ADTomo/mkdocs.yml'
-    - Deep Catalog: '!include ./projects/Catalog/mkdocs.yml'
+    - Deep Catalog: https://ai4eps.github.io/Earthquake_Deep_Catalog/
   - Teaching: 
     - Teaching: 'teaching.md'
     - EPS130 Seismology: '!include ./classes/eps130/mkdocs.yml'
@@ -62,7 +62,8 @@ plugins:
         'phasenet.md': 'https://ai4eps.github.io/PhaseNet'
         'gamma.md': 'https://ai4eps.github.io/GaMMA'
         'adseismic.md': 'https://github.com/AI4EPS/ADSeismic.jl'
-        'catalog.md': 'https://ai4eps.github.io/Earthquake-Deep-Catalog'
+        'catalog.md': 'https://ai4eps.github.io/Earthquake_Deep_Catalog/'
+        'deep-earthquake-catalog/index.md': 'https://ai4eps.github.io/Earthquake_Deep_Catalog/'
 
 markdown_extensions:
   - footnotes

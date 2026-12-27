@@ -5,6 +5,7 @@ on:
     branches:
       - master
       - main
+  pull_request: # build only, to catch breakage before it reaches main
   workflow_call: # so update-submodules.yml can redeploy after bumping the pins
 
 jobs:
@@ -17,6 +18,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # The branch tip, not the triggering commit: when update-submodules.yml calls
+          # this, the triggering commit predates the bump it just pushed.
+          ref: ${{ github.ref }}
           submodules: true
           lfs: false
           # fetch-depth: 0
@@ -27,13 +31,13 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: 3.x
+          python-version: "3.13"
 
       - name: Install dependencies
-        run: pip install mkdocs-material mkdocs-jupyter mkdocs-monorepo-plugin mkdocs-bibtex mkdocs-redirects
+        run: pip install -r requirements-docs.txt
 
-      - name: Remove symlinks
-        run: find ./ -name "docs" -type d | xargs -I {} find {} -type l -delete
+      - name: Resolve symlinks in the submodule docs
+        run: ./scripts/prepare_docs.sh
 
       - name: Download workshop materials
         run: |
@@ -64,7 +68,12 @@ jobs:
           wget -O docs/earthquake-catalog-workshop/conclusion/SSA25_catalog_workshop_conclusion.pdf \
             https://github.com/AI4EPS/Earthquake_Catalog_Workshop/releases/download/Slides/SSA25_catalog_workshop_conclusion.pdf
 
+      - name: Build docs
+        if: github.event_name == 'pull_request'
+        run: mkdocs build
+
       - name: Deploy docs
+        if: github.event_name != 'pull_request'
         run: mkdocs gh-deploy --force
 
       # - uses: peaceiris/actions-gh-pages@v4

@@ -1,0 +1,8 @@
+# Versions used to build the website (.github/workflows/docs.yml).
+# Material for MkDocs does not support MkDocs 2.0.
+mkdocs==1.6.1
+mkdocs-material==9.8.3
+mkdocs-jupyter==0.27.0
+mkdocs-monorepo-plugin==1.1.2
+mkdocs-bibtex==4.4.0
+mkdocs-redirects==1.2.3
