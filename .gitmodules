@@ -30,10 +30,6 @@
 	path = classes/pyearth
 	url = https://github.com/AI4EPS/EPS88_PyEarth.git
 	branch = main
-[submodule "projects/Catalog"]
-	path = projects/Catalog
-	url = https://github.com/AI4EPS/Earthquake-Deep-Catalog.git
-	branch = main
 [submodule "projects/Workshop"]
 	path = classes/workshop
 	url = https://github.com/AI4EPS/Earthquake_Catalog_Workshop.git
